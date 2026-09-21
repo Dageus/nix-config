@@ -17,8 +17,6 @@
       rebase.autosquash = true;
       help.autoCorrect = "prompt";
       color.ui = "auto";
-    };
-    extraConfig = {
       gpg.format = "openpgp";
     };
   };

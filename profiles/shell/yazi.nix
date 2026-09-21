@@ -26,6 +26,8 @@
       mime-ext.package = mime-ext;
     };
 
+    shellWrapperName = "yy";
+
     # Auto-initialize the status bar plugin when Yazi opens
     initLua = ''
       require("yatline"):setup()
