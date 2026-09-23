@@ -71,6 +71,7 @@
     laptop.sleep
 
     hardware.bluetooth
+    hardware.disks
     hardware.zram
 
     editors.nvim
@@ -94,6 +95,7 @@
     graphical.file-explorer.thunar
     graphical.niri
     graphical.noctalia
+    graphical.udiskie
     graphical.vicinae
     graphical.kitty
     graphical.firefox
@@ -109,6 +111,7 @@
     shell.direnv
     shell.fastfetch
     shell.git
+    shell.network-tools
     shell.nix-index
     shell.tmux
     shell.utils
@@ -119,7 +122,7 @@
     virtualization.docker
 
     networking.tailscale
-    networking.trust-lan
+    networking.trust-tailnet
     networking.networkmanager
   ];
 
@@ -131,6 +134,7 @@
     arandr
     ani-cli
     stremio-linux-shell
+    claude-code
   ];
 
   boot.initrd.availableKernelModules = [
