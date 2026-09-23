@@ -25,7 +25,10 @@ in
 
     settings = {
       # Enable flakes and new 'nix' command
-      experimental-features = "nix-command flakes";
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
 
       # Deduplicate and optimize nix store
       auto-optimise-store = true;
@@ -53,9 +56,7 @@ in
 
   time.timeZone = lib.mkDefault "Europe/Lisbon";
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=500M
-  '';
+  services.journald.settings.Journal.SystemMaxUse = "500M";
 
   hardware.ksm = {
     enable = true;
