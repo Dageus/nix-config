@@ -17,6 +17,11 @@ in
   };
 
   config = {
+    sops.secrets.password_hash = {
+      sopsFile = config.my.secrets.sops.commonSopsFile;
+      neededForUsers = true;
+    };
+
     users.users.${cfg.user.name} = mkAliasDefinitions options.usr;
 
     users.mutableUsers = false;
@@ -30,7 +35,8 @@ in
         "video"
       ];
       shell = pkgs.zsh;
-      initialPassword = "init";
+
+      hashedPasswordFile = config.sops.secrets.password_hash.path;
     };
 
     networking.hostName = cfg.system.hostName;
