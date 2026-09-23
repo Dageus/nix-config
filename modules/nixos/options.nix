@@ -46,11 +46,6 @@ in
         default = false;
         description = "Enable steam, high-performance power profiles, and dedicated GPU tweaks";
       };
-      isWork = mkOption {
-        type = types.bool;
-        default = false;
-        description = "Enable work VPNs, strict security rules, and dev tools";
-      };
       wallpaper = mkOption {
         type = types.path;
         description = "Global path to the active system wallpaper";
