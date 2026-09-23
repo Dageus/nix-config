@@ -20,8 +20,6 @@ let
     power
     sops
     gpu
-    desktop-environment
-    greeter
     boot
     theme
   ];
