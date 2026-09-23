@@ -46,7 +46,7 @@ in
           "browser.aboutConfig.showWarning" = false;
 
           # Mozilla telemetry
-          "toolkit.telemetry.enabled" = true;
+          "toolkit.telemetry.enabled" = false;
 
           # Homepage settings
           # 0 = blank, 1 = home, 2 = last visited page, 3 = resume previous session

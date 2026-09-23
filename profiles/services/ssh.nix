@@ -6,7 +6,7 @@
 
     settings = {
       # Security best practices
-      # PasswordAuthentication = false; # Forces you to use secure SSH Keys
+      PasswordAuthentication = false; # Forces you to use secure SSH Keys
       PermitRootLogin = "no"; # Never log in as root directly
     };
   };
