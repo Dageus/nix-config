@@ -34,5 +34,12 @@
   hm.programs.delta = {
     enable = true;
     enableGitIntegration = true;
+
+    options = {
+      navigate = true; # n/N to jump between diff sections
+      line-numbers = true;
+      side-by-side = true;
+      syntax-theme = "gruvbox-dark";
+    };
   };
 }

@@ -8,18 +8,6 @@
 let
   inherit (lib) getExe;
 
-  # Package Kanagawa directly from GitHub
-  tmux-kanagawa = pkgs.tmuxPlugins.mkTmuxPlugin {
-    pluginName = "tmux-kanagawa";
-    version = "master";
-    src = pkgs.fetchFromGitHub {
-      owner = "Nybkox";
-      repo = "tmux-kanagawa";
-      rev = "master";
-      hash = "sha256-jOcGNKb8QrIgT7l3D3RiJOPIC9JU1rOy8tk0x5ULrdc=";
-    };
-  };
-
   mkPlugin =
     attrs:
     let
@@ -65,6 +53,10 @@ in
     plugins =
       with pkgs.tmuxPlugins;
       [
+        # Themes should load before other plugins, so their content renders
+        # correctly (per tmux-gruvbox's own docs).
+        gruvbox
+
         sensible
         yank
         copycat
@@ -91,26 +83,13 @@ in
       set-option -g focus-events on
       set-option -g status-position bottom
 
-      set -g @kanagawa-theme 'wave'
-      set -g @kanagawa-ignore-window-colors true
-      set -g @kanagawa-show-powerline true
-      set -g @kanagawa-show-left-icon smiley
-      set -g @kanagawa-border-contrast true
-      set -g @kanagawa-show-empty-plugins false
-      set -g @kanagawa-synchronize-panes-label "Sync"
-      set -g @kanagawa-show-ssh-session-port true
-      set -g @kanagawa-network-bandwidth "wlp2s0"
-      set -g @kanagawa-git-disable-status false
-      set -g @kanagawa-git-show-current-symbol ✓
-      set -g @kanagawa-git-show-diff-symbol !
-      set -g @kanagawa-day-month true
-      set -g @kanagawa-show-timezone false
-      set -g @kanagawa-military-time true
-      set -g @kanagawa-ram-usage-label "RAM"
-      set -g @kanagawa-plugins "workspaces git battery clock"
-
-      # Manual path execution fix
-      run-shell "CURRENT_DIR=${tmux-kanagawa}/share/tmux-plugins/tmux-kanagawa ${tmux-kanagawa}/share/tmux-plugins/tmux-kanagawa/tmux_kanagawa.tmux"
+      # NOTE: tmux-gruvbox is a fixed theme (256-colour palette below), not
+      # a stylix target, so it won't follow `my.theme.scheme` if that ever
+      # changes off gruvbox. Its right-status sections (X/Y/Z) show
+      # date/time/hostname by default — the kanagawa theme's richer status
+      # (git/battery/network) isn't a like-for-like feature this plugin has;
+      # say the word if you want those wired back in via a separate plugin.
+      set -g @tmux-gruvbox 'dark256'
     '';
   };
 
