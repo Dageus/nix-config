@@ -9,22 +9,6 @@
       url = "github:NixOS/nixpkgs/nixos-unstable";
     };
 
-    # NOTE: update every 6 months
-    nixpkgs-stable = {
-      url = "github:NixOS/nixpkgs/nixos-25.11";
-    };
-
-    "nixpkgs-24.11" = {
-      # fprintd
-      url = "github:NixOS/nixpkgs/nixos-24.11";
-    };
-
-    nixpkgs-master = {
-      url = "github:NixOS/nixpkgs/master";
-    };
-
-    flake-compat.url = "github:NixOS/flake-compat";
-
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
@@ -74,11 +58,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    delta = {
-      url = "github:dandavison/delta";
-      flake = false;
-    };
-
     firefox-addons = {
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -87,11 +66,6 @@
     tmux-which-key = {
       url = "github:alexwforsythe/tmux-which-key";
       flake = false;
-    };
-
-    umu-launcher = {
-      url = "github:Open-Wine-Components/umu-launcher?dir=packaging/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     noctalia = {
@@ -106,6 +80,11 @@
 
     stylix = {
       url = "github:danth/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nixvim = {
+      url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
