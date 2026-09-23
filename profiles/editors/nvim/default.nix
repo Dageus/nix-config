@@ -1,22 +1,18 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = [
-    pkgs.tree-sitter
-    pkgs.gcc
-    pkgs.unzip
-    pkgs.go
-    pkgs.nodejs
-    pkgs.python3
+  imports = [ ./nixvim.nix ];
+
+  # ripgrep is a hard dependency of mini.pick's live grep. The formatters are
+  # editor-level tools (used regardless of which project you're in), so they
+  # live here rather than in a per-project flake devShell.
+  hm.home.packages = with pkgs; [
+    ripgrep
+    stylua
+    nixfmt
+    prettier
+    ruff
   ];
 
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
-    viAlias = true;
-    vimAlias = true;
-  };
-
-  hm.home.packages = [ pkgs.neovim ];
   hm.home.sessionVariables = {
     EDITOR = "nvim";
     VISUAL = "nvim";
