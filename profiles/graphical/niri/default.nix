@@ -14,17 +14,21 @@
 
   environment.systemPackages = [
     pkgs.xwayland-satellite
+    pkgs.playerctl
+    pkgs.polkit_gnome
   ];
 
   xdg.portal = {
     enable = true;
     extraPortals = [
+      pkgs.xdg-desktop-portal-gtk
       pkgs.xdg-desktop-portal-gnome
       pkgs.xdg-desktop-portal-wlr
     ];
     config = {
       common.default = [ "gnome" ];
       niri = {
+        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
         "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
         "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
       };
@@ -33,9 +37,9 @@
 
   imports = [ inputs.niri.nixosModules.niri ];
 
+  hm.services.playerctld.enable = true;
+
   hm.programs.niri = {
-    # TODO:
-    # config = lib.mkAfter [ ./blur.kdl ];
 
     settings = {
       # General Settings =========================================================
@@ -51,7 +55,10 @@
           tap = true;
           natural-scroll = true;
         };
-        # mouse = { };
+        mouse = {
+          accel-speed = 0.0; # -1.0 (slowest) .. 1.0 (fastest), 0 = default
+          accel-profile = "flat"; # "flat" = raw 1:1 movement, "adaptive" = niri's curve
+        };
         # trackpoint = { };
         focus-follows-mouse.max-scroll-amount = "0%";
       };
@@ -97,6 +104,14 @@
           command = [
             "vicinae"
             "server"
+          ];
+        }
+        {
+          # Polkit auth agent — niri ships none itself. Fixes GUI privilege
+          # prompts (mounting internal disks, Flatpak installs, etc.) that
+          # aren't covered by udisks2's no-auth removable-media rule.
+          command = [
+            "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1"
           ];
         }
       ];
@@ -188,7 +203,11 @@
           hotkey-overlay.title = "Open File Manager: yazi";
         };
         "Mod+S" = {
-          action.spawn = [ "spotify" ];
+          action.spawn = [
+            "spotify"
+            "--no-zygote"
+            "--ozone-platform=x11"
+          ];
           hotkey-overlay.title = "Open Spotify";
         };
         "Mod+Q".action.close-window = [ ];

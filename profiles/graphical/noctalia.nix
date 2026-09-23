@@ -110,7 +110,7 @@
 
       widget = {
         workspaces = {
-          display = "name";
+          label_source = "name";
           max_label_chars = 4;
           labels_only_when_occupied = false;
           hide_when_empty = true;
@@ -118,7 +118,7 @@
         active_window = {
           max_length = 300;
           # WARNING: what setting is this?
-          # title_scroll = true;
+          title_scroll = true;
           display = "icon_and_text";
         };
         tray = {
