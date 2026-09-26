@@ -5,18 +5,15 @@
   ...
 }:
 {
-  # === Configuration of host ==================================================
-
   my = {
     user.name = "jomouzio";
     user.fullName = "Jomouzio";
-    system.hostName = "desktop";
 
+    system.hostName = "desktop";
     system.type = "laptop";
     system.isGaming = true;
-    system.wallpaper = ../../config/wallpapers/Sekiro.png;
-    system.profile = ../../config/profile/kisuke_urahara.jpg;
 
+    hardware.cpu.vendor = "intel";
     hardware.nvidia = {
       enable = true;
       busIds = {
@@ -26,37 +23,14 @@
       };
     };
 
-    hardware.cpu.vendor = "intel";
+    system.wallpaper = ../../config/wallpapers/Sekiro.png;
+    system.profile = ../../config/profile/kisuke_urahara.jpg;
 
     power.backend = "power-profiles-daemon";
 
-    # DE/WM definition is now a module, not a toggle profile
-    # desktop.environment.type = "niri";
-
-    # my.desktop.greeter = {
-    # type = "sddm";
-    # theme = "silentSDDM";
-    # image = config.my.system.wallpaper;
-    # };
-
-    # my.desktop.boot = {
-    # type = "grub";
-    # theme = "yorha";
-    # };
-
-    secrets.sops = {
-      enable = true;
-    };
-
-    # theme
-    theme = {
-      enable = true;
-    };
+    secrets.sops.enable = true;
+    theme.enable = true;
   };
-
-  # === Features of host =======================================================
-
-  services.power-profiles-daemon.enable = true;
 
   imports = with profiles; [
     inputs.hardware.nixosModules.common-cpu-intel
@@ -66,9 +40,13 @@
     ./disks.nix
     ./home.nix
 
-    # Profiles =================================================================
+    games.core
+    games.steam
+    games.launchers
+    games.emulators
 
     laptop.sleep
+    laptop.thermald
 
     hardware.bluetooth
     hardware.disks
@@ -86,11 +64,6 @@
 
     services.ssh
 
-    games.core
-    games.steam
-    games.launchers
-    games.emulators
-
     graphical.xdg
     graphical.file-explorer.thunar
     graphical.niri
@@ -103,6 +76,7 @@
     graphical.discord
     graphical.mpv
     graphical.obs
+    graphical.obsidian
 
     greeter.sddm
 
@@ -113,8 +87,10 @@
     shell.git
     shell.network-tools
     shell.nix-index
+    shell.sesh
     shell.tmux
     shell.utils
+    shell.workmux
     shell.yazi
     shell.zoxide
     shell.zsh
