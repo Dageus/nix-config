@@ -1,7 +1,7 @@
 {
   pkgs,
-  lib,
   inputs,
+  config,
   ...
 }:
 {
@@ -44,8 +44,13 @@
     settings = {
       # General Settings =========================================================
       prefer-no-csd = true;
-      # FIXME: how to reconcile this with noctalia in case it's deactivated?
-      # screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
+      # The Print binds below use niri's *built-in* screenshot, which only
+      # reads this path (default ~/Pictures/Screenshots). It works whether
+      # noctalia runs or not; noctalia's screenshot.directory only affects
+      # noctalia's own tool, and noctalia.nix points it at the same folder.
+      screenshot-path = "${
+        config.home-manager.users.${config.my.user.name}.xdg.userDirs.pictures
+      }/screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
 
       # Input ====================================================================
       input = {
@@ -100,12 +105,9 @@
             "-d"
           ];
         }
-        {
-          command = [
-            "vicinae"
-            "server"
-          ];
-        }
+        # No `vicinae server` here: hm's programs.vicinae.systemd already runs
+        # it as a user service (vicinae/default.nix); spawning it too gave two
+        # servers and two tray icons.
         {
           # Polkit auth agent — niri ships none itself. Fixes GUI privilege
           # prompts (mounting internal disks, Flatpak installs, etc.) that

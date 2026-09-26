@@ -5,7 +5,22 @@
   inputs,
   ...
 }:
+let
+  # Read from xdg.nix's userDirs so renaming a folder there moves these too.
+  # Screenshots use the same folder as niri's own screenshot-path (niri.nix).
+  userDirs = config.home-manager.users.${config.my.user.name}.xdg.userDirs;
+  screenshotsDir = "${userDirs.pictures}/screenshots";
+  # The recorder plugin's default is a hardcoded ~/Videos/Recordings (it
+  # ignores XDG), and it never creates the folder itself, hence the tmpfiles
+  # rule below.
+  recordingsDir = "${userDirs.videos}/recordings";
+in
 {
+  hm.systemd.user.tmpfiles.rules = [
+    "d ${screenshotsDir} - - - -"
+    "d ${recordingsDir} - - - -"
+  ];
+
   hm.imports = [
     inputs.noctalia.homeModules.default
   ];
@@ -55,7 +70,7 @@
         clipboard_history_max_entries = 50;
         avatar_path = config.my.system.profile;
         settings_show_advanced = true;
-        screenshot.directory = "/home/${config.my.user.name}/pictures/screenshots";
+        screenshot.directory = screenshotsDir;
         animation = {
           enabled = true;
           speed = 4.0;
@@ -185,7 +200,7 @@
 
       wallpaper = {
         enabled = true;
-        directory = "~/pictures/wallpapers";
+        directory = "${userDirs.pictures}/wallpapers";
         fill_mode = "crop";
         transition = [
           "fade"
@@ -370,6 +385,7 @@
       plugin_settings."noctalia/screen_recorder" = {
         # WARNING: using "portal" completely breaks gpu-screen-recorder for some reason
         video_source = "focused";
+        directory = recordingsDir; # also where replay-buffer saves land
         filename_pattern = "recording_%Y%m%d_%H%M%S";
         frame_rate = 60;
         video_codec = "h264";
