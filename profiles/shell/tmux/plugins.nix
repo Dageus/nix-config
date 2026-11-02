@@ -36,7 +36,26 @@ in
     [
       gruvbox
 
-      tmux-thumbs
+      # Keyboard-driven text grabbing: prefix + F labels paths, SHAs, URLs,
+      # IPs, UUIDs, git status/diff paths... in the pane; typing a label
+      # copies it (tmux buffer + Wayland clipboard via wl-copy). prefix + J
+      # instead jumps copy-mode's cursor to the match, to select freely from
+      # there. Replaces tmux-thumbs (unmaintained since 2022, and its
+      # prefix + Space was shadowed by tmux-which-key's menu).
+      {
+        plugin = fingers;
+        extraConfig = ''
+          # fingers rejects hex (#rrggbb) and then binds nothing, so these are
+          # gruvbox's 256-colour indices (tmux-gruvbox dark256 uses the same):
+          # 208 orange, 214 yellow, 109 blue, 241 bg3 grey.
+          set -g @fingers-hint-style 'fg=colour208,bold'
+          set -g @fingers-highlight-style 'fg=colour214'
+          set -g @fingers-backdrop-style 'fg=colour241'
+          set -g @fingers-selected-hint-style 'fg=colour109,bold'
+          set -g @fingers-selected-highlight-style 'fg=colour109'
+          set -g @fingers-show-copied-notification 1
+        '';
+      }
 
       sensible
       yank

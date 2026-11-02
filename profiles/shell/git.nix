@@ -18,6 +18,12 @@
       help.autoCorrect = "prompt";
       color.ui = "auto";
       gpg.format = "openpgp";
+
+      alias = {
+        todo = "branch --edit-description";
+
+        next = "!f() { branch=$(git symbolic-ref --short -q HEAD); [ -z \"$branch\" ] && exit 1; c=$(git config \"branch.\${branch}.description\"); if [ -n \"$c\" ]; then printf '%s\\n' \"$c\" | bat -l md --file-name \"branch: \${branch}\"; else echo \"No description set for '\${branch}'.\" >&2; fi; }; f";
+      };
     };
   };
 

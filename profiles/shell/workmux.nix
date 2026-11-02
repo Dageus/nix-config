@@ -10,10 +10,11 @@ in
   hm.programs.zsh.shellAliases.wm = "workmux";
 
   hm.xdg.configFile."workmux/config.yaml".source = yaml.generate "workmux-config.yaml" {
+    nerdfont = true;
     merge_strategy = "rebase";
     agent = "claude";
     worktree_dir = "~/.workmux/{project}";
-    post_create = [ "if [ -f .envrc ]; then direnv allow; fi" ];
+    post_create = [ "if [ -f .envrc ]; then command -v direnv >/dev/null && direnv allow; fi" ];
     panes = [
       {
         command = "<agent>"; # placeholder workmux expands to the agent above
