@@ -6,6 +6,7 @@
     ./lsp.nix
     ./formatting.nix
     ./mini.nix
+    ./statusline.nix
     ./extra.nix
   ];
 }

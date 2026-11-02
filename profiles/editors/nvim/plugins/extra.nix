@@ -3,6 +3,10 @@
   hm.programs.nixvim = {
     plugins.indent-blankline.enable = true;
 
+    # nvim half of vim-tmux-navigator (tmux half in profiles/shell/tmux/plugins.nix):
+    # C-h/j/k/l move between nvim splits, then fall through to tmux panes
+    plugins.tmux-navigator.enable = true;
+
     # NOTE: friendly-snippets is a snippet *collection*, not a snippet
     # engine — it needs something like luasnip's vscode-format loader to
     # actually load its files. Neither luasnip nor that loader exist

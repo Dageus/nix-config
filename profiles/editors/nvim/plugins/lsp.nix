@@ -1,9 +1,19 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
+let
+  # nixd evaluates this repo's own flake for option completion, using the
+  # host nvim runs on.
+  flake = ''(builtins.getFlake "/home/${config.my.user.name}/nix-config")'';
+  host = "${flake}.nixosConfigurations.${config.networking.hostName}";
+  hmOptions = "${host}.options.home-manager.users.type.getSubOptions [ ]";
+in
 {
   # This is the one part of the migration that's a genuine improvement, not
   # just a port: the original used Mason to download LSP server binaries at
   # runtime (imperative, outside Nix's view). nixvim installs each server as
   # a real nix package instead — declarative, reproducible, no Mason at all.
+  # Without `enable`, nixvim silently ignores every server below: no
+  # binaries installed, nothing configured.
+  hm.programs.nixvim.plugins.lsp.enable = true;
   hm.programs.nixvim.plugins.lsp.servers = {
     clangd.enable = true;
     gopls.enable = true;
@@ -12,17 +22,35 @@
     basedpyright.enable = true;
     rust_analyzer = {
       enable = true;
-      # rust_analyzer wants cargo/rustc on PATH. Not installing them here —
-      # per-project Rust toolchains belong in that project's own flake
-      # devShell, not globally in the OS config. rust_analyzer itself still
-      # works fine for editing/LSP features without them; only things that
-      # need to actually invoke cargo (e.g. build diagnostics) need a
-      # project devShell active.
+      # cargo/rustc come from home.packages in ../default.nix instead, so a
+      # project devShell's toolchain (via direnv) takes precedence.
       installCargo = false;
       installRustc = false;
     };
     vtsls.enable = true;
-    solidity_ls_nomicfoundation.enable = true;
+    nixd = {
+      enable = true;
+      settings = {
+        nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
+        formatting.command = [ "nixfmt" ];
+        options = {
+          # Profiles set HM options through the `hm` alias. Its NixOS option
+          # is a plain `attrs` leaf that blocks completion past `hm.`, so it's
+          # removed here and the real HM option tree is mounted as its own set.
+          nixos.expr = ''builtins.removeAttrs ${host}.options [ "hm" ]'';
+          hm-alias.expr = "{ hm = ${hmOptions}; }";
+          home-manager.expr = hmOptions;
+        };
+      };
+    };
+    solidity_ls_nomicfoundation = {
+      enable = true;
+      # Not packaged in nixpkgs (Mason used to download it). Configured but
+      # not installed: attaches only when a project devShell (or
+      # `npm i -g @nomicfoundation/solidity-language-server`) provides
+      # `nomicfoundation-solidity-language-server` on PATH.
+      package = null;
+    };
   };
 
   # nvim-cmp's setup is almost entirely Lua function values (cmp.mapping.*,

@@ -21,6 +21,7 @@
         ];
         r = [ "air" ];
         nix = [ "nixfmt" ];
+        rust = [ "rustfmt" ];
       };
     };
   };

@@ -9,8 +9,6 @@
     ripgrep
     stylua
     nixfmt
-    prettier
-    ruff
   ];
 
   hm.home.sessionVariables = {
