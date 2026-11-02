@@ -27,6 +27,10 @@
     mode = "0400";
   };
 
+  # vicinae rewrites settings.json itself (GUI-editable config), replacing HM's
+  # symlink with a regular file; overwrite it on activation instead of backing up
+  hm.xdg.configFile."vicinae/settings.json".force = true;
+
   hm.programs.vicinae = {
     enable = true;
     systemd = {

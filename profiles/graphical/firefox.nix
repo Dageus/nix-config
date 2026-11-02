@@ -45,6 +45,9 @@ in
           # Disable about:config warning
           "browser.aboutConfig.showWarning" = false;
 
+          # Load userChrome.css
+          "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+
           # Mozilla telemetry
           "toolkit.telemetry.enabled" = false;
 
@@ -156,8 +159,38 @@ in
         };
 
         # extraConfig = '' ''; # user.js
-        # userChrome = '' ''; # chrome CSS
         # userContent = '' ''; # content CSS
+
+        # Translucent toolbar and tabs; niri blurs what is behind them
+        userChrome = ''
+          :root {
+            --translucent-bg: color-mix(in srgb, var(--toolbar-bgcolor) 55%, transparent);
+          }
+
+          #main-window {
+            background: transparent !important;
+          }
+
+          #navigator-toolbox {
+            background: var(--translucent-bg) !important;
+            border-bottom: none !important;
+          }
+
+          #titlebar,
+          #TabsToolbar,
+          #nav-bar,
+          #PersonalToolbar {
+            background: transparent !important;
+          }
+
+          .tabbrowser-tab:not([selected]) .tab-background {
+            background: transparent !important;
+          }
+
+          .tabbrowser-tab[selected] .tab-background {
+            background: color-mix(in srgb, var(--toolbar-bgcolor) 70%, transparent) !important;
+          }
+        '';
       };
     };
   };

@@ -162,9 +162,6 @@ in
         "recorder" = {
           type = "noctalia/screen_recorder";
         };
-        "audio_switcher" = {
-          type = "blackbartblues/audio-switcher:widget";
-        };
       };
 
       weather = {
@@ -246,7 +243,7 @@ in
         end = [
           "tray"
           "network"
-          "audio_switcher"
+          "audio"
           "brightness"
           "bluetooth"
           "battery"
@@ -379,7 +376,6 @@ in
       plugins.enabled = [
         "noctalia/screen_recorder"
         "alexander/game-launcher"
-        "blackbartblues/audio-switcher"
       ];
 
       plugin_settings."noctalia/screen_recorder" = {

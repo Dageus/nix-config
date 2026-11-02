@@ -9,7 +9,14 @@
   ];
 
   boot.extraModulePackages = with config.boot.kernelPackages; [
-    v4l2loopback
+    # FIXME: remove the override once fixed upstream. The kernel's modules_install
+    # now runs depmod itself, leaving module index files (modules.alias, ...) in
+    # $out that collide with the kernel's own when NixOS merges the modules
+    (v4l2loopback.overrideAttrs (old: {
+      postInstall = (old.postInstall or "") + ''
+        rm -f $out/lib/modules/*/modules.*
+      '';
+    }))
   ];
   boot.kernelModules = [ "v4l2loopback" ];
   boot.extraModprobeConfig = ''

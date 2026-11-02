@@ -39,6 +39,25 @@
 
   hm.services.playerctld.enable = true;
 
+  # niri-flake has no typed `background-effect` option yet, so append raw KDL
+  # to the document generated from `settings`
+  hm.imports = [
+    (
+      { options, ... }:
+      let
+        inherit (inputs.niri.lib.kdl) node leaf;
+      in
+      {
+        programs.niri.config = options.programs.niri.config.default ++ [
+          (node "window-rule" [ ] [
+            (leaf "match" { app-id = "firefox"; })
+            (node "background-effect" [ ] [ (leaf "blur" true) ])
+          ])
+        ];
+      }
+    )
+  ];
+
   hm.programs.niri = {
 
     settings = {
@@ -61,8 +80,8 @@
           natural-scroll = true;
         };
         mouse = {
-          accel-speed = 0.0; # -1.0 (slowest) .. 1.0 (fastest), 0 = default
-          accel-profile = "flat"; # "flat" = raw 1:1 movement, "adaptive" = niri's curve
+          accel-speed = -0.2;
+          accel-profile = "flat";
         };
         # trackpoint = { };
         focus-follows-mouse.max-scroll-amount = "0%";
