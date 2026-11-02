@@ -8,7 +8,7 @@ let
   cfg = config.my.desktop.boot;
 in
 {
-  config = lib.mkIf (cfg.type == "landaboote") {
-    # landaboote specific settings
+  config = lib.mkIf (cfg.type == "lanzaboote") {
+    # lanzaboote specific settings
   };
 }

@@ -3,7 +3,7 @@
   imports = [
     ./grub.nix
     ./systemd.nix
-    ./landaboote.nix
+    ./lanzaboote.nix
   ];
 
   options.my.desktop.boot = {
@@ -11,7 +11,7 @@
       type = lib.types.enum [
         "grub"
         "systemd"
-        "landaboote"
+        "lanzaboote"
         "none"
       ];
       default = "none";
