@@ -67,15 +67,6 @@
           ];
         }
         {
-          name = "workmux";
-          path = "~/projects/oss_contrib/workmux";
-          startup_command = "nvim";
-          windows = [
-            "shell"
-            "agent"
-          ];
-        }
-        {
           name = "leet";
           path = "~/projects/leet";
           windows = [
@@ -112,10 +103,6 @@
         }
         {
           name = "thesis";
-          # Window 1 is always sesh's own, opened in `path` — so pointing the
-          # session at DRIFT makes window 1 the DRIFT shell (no
-          # startup_command). The path-less "agent" window also opens here,
-          # which is where the imported DRIFT Claude history lives.
           path = "~/thesis/DRIFT";
           windows = [
             "drift"

@@ -88,10 +88,12 @@
     shell.git
     shell.network-tools
     shell.nix-index
-    shell.sesh
-    shell.tmux
+    shell.multiplexers.sesh
+    shell.multiplexers.tmux
     shell.utils
-    shell.workmux
+    shell.multiplexers.workmux
+    shell.multiplexers.herdr
+    shell.multiplexers.rex
     shell.yazi
     shell.zoxide
     shell.zsh
