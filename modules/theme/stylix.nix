@@ -52,7 +52,10 @@ in
         };
         monospace = {
           package = pkgs.nerd-fonts.iosevka-term;
-          name = "IosevkaTerm Nerd Font Mono";
+          # Not the "Mono" variant: Mono squeezes every icon into one cell, so
+          # nvim/yazi icons look tiny. The plain variant lets kitty draw icons
+          # two cells wide when a space follows; normal text is unaffected.
+          name = "IosevkaTerm Nerd Font";
         };
         emoji = {
           package = pkgs.noto-fonts-color-emoji;
