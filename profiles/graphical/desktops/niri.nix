@@ -223,6 +223,14 @@
           ];
           hotkey-overlay.title = "Open File Manager: yazi";
         };
+        "Mod+T" = {
+          action.spawn = [
+            "sh"
+            "-c"
+            "kitty zsh -i -c 'sesh picker'"
+          ];
+          hotkey-overlay.title = "Pick a tmux Session: sesh";
+        };
         "Mod+S" = {
           action.spawn = [
             "spotify"

@@ -66,7 +66,8 @@
 
     graphical.xdg
     graphical.file-explorer.thunar
-    graphical.niri
+    graphical.desktops.niri
+    graphical.desktops.umbriel
     graphical.noctalia
     graphical.udiskie
     graphical.vicinae
