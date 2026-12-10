@@ -79,6 +79,8 @@
     graphical.obs
     graphical.obsidian
 
+    music.reaper
+
     greeter.sddm
 
     security.gpg
