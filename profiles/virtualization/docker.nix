@@ -7,6 +7,7 @@
 
   virtualisation = {
     containers.enable = true;
+    containers.registries.settings.unqualified-search-registries = [ "docker.io" ];
     podman = {
       enable = true;
 
