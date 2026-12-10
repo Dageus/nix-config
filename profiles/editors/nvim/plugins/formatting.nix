@@ -1,10 +1,5 @@
 { pkgs, ... }:
 {
-  # Formatter binaries (prettier, stylua, ruff, nixfmt) are installed in
-  # ../default.nix. NOTE: the `r = [ "air" ]` formatter from the original is
-  # ported as-is, but no `air` package is installed anywhere in this repo —
-  # if you actually format R files, that formatter will silently fail until
-  # it's added.
   hm.programs.nixvim.plugins.conform-nvim = {
     enable = true;
     settings = {
@@ -22,6 +17,7 @@
         r = [ "air" ];
         nix = [ "nixfmt" ];
         rust = [ "rustfmt" ];
+        hcl = [ "packer_fmt" ];
       };
     };
   };

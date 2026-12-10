@@ -1,7 +1,5 @@
 { ... }:
 let
-  # `nmap`/`xmap` shorthand matching the leader-prefixed structure of the
-  # original config, just as plain nix data instead of a Lua helper function.
   nmapLeader = suffix: action: desc: {
     mode = "n";
     key = "<Leader>" + suffix;
@@ -16,23 +14,6 @@ let
   };
 in
 {
-  # Dropped from the original (dead in the source config too, not lost in translation):
-  #  - <leader>ek/em/eo/ep: pointed at `plugin/{20_keymaps,30_mini,10_options,40_plugins}.lua`,
-  #    files that don't exist anywhere in ~/nvim (looks like leftovers from an
-  #    older, numbered file layout). <leader>ei (`$MYVIMRC`) is dropped too,
-  #    since nixvim's init.lua is generated read-only in the nix store —
-  #    "editing the config" now means editing this repo.
-  #  - <leader>ss (normal+visual): called `:TREPLSendLine`/`:TREPLSendSelection`,
-  #    commands from the `neoterm` plugin, which was never actually installed
-  #    (not in nvim-pack-lock.json). vim-test's `test#strategy` was also set to
-  #    `'neoterm'` for the same missing plugin — see extra.nix, set to the
-  #    built-in `'vimterminal'` strategy instead so vim-test actually works.
-  #  - <leader>ta/tf/tl/ts: mini.test (for testing mini.nvim's own plugins,
-  #    not your code) plus <leader>ts, which called `Config.minitest_screenshots`,
-  #    a function that was never defined anywhere. <leader>tT/tt (terminal
-  #    splits) and the T-prefix vim-test keymaps are kept.
-  #  - <leader>u (`:Undotree`): the `undotree` plugin was never installed
-  #    either. Say the word if you want it added for real.
   hm.programs.nixvim.keymaps = [
     # Basic mappings ==========================================================
     {
@@ -42,18 +23,7 @@ in
       options.desc = "Exit terminal mode to the left window";
     }
 
-    {
-      mode = "n";
-      key = "[d";
-      action = "<Cmd>lua vim.diagnostic.goto_prev()<CR>";
-      options.desc = "Go to previous [D]iagnostic message";
-    }
-    {
-      mode = "n";
-      key = "]d";
-      action = "<Cmd>lua vim.diagnostic.goto_next()<CR>";
-      options.desc = "Go to next [D]iagnostic message";
-    }
+    # [d/]d (and [D/]D for first/last) come from mini.bracketed in plugins/mini.nix
     {
       mode = "n";
       key = "<leader>e";
@@ -65,6 +35,19 @@ in
       key = "<leader>q";
       action = "<Cmd>lua vim.diagnostic.setloclist()<CR>";
       options.desc = "Open diagnostic [Q]uickfix list";
+    }
+    # Errors only (mini.bracketed's [d/]d/[D/]D hit every severity)
+    {
+      mode = "n";
+      key = "[e";
+      action.__raw = "function() vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR }) end";
+      options.desc = "Go to previous [E]rror";
+    }
+    {
+      mode = "n";
+      key = "]e";
+      action.__raw = "function() vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR }) end";
+      options.desc = "Go to next [E]rror";
     }
 
     # Window/pane focus (C-h/j/k/l) comes from plugins.tmux-navigator in plugins/extra.nix
@@ -138,6 +121,16 @@ in
     (nmapLeader "fC" ''<Cmd>Pick git_commits path="%"<CR>'' "Commits (buf)")
     (nmapLeader "fd" ''<Cmd>Pick diagnostic scope="all"<CR>'' "Diagnostic workspace")
     (nmapLeader "fD" ''<Cmd>Pick diagnostic scope="current"<CR>'' "Diagnostic buffer")
+    (
+      nmapLeader "fe"
+        ''<Cmd>lua MiniExtra.pickers.diagnostic({ scope = "all", get_opts = { severity = vim.diagnostic.severity.ERROR } })<CR>''
+        "Errors workspace"
+    )
+    (
+      nmapLeader "fE"
+        ''<Cmd>lua MiniExtra.pickers.diagnostic({ scope = "current", get_opts = { severity = vim.diagnostic.severity.ERROR } })<CR>''
+        "Errors buffer"
+    )
     (nmapLeader "ff" "<Cmd>Pick files<CR>" "Files")
     (nmapLeader "fg" "<Cmd>Pick grep_live<CR>" "Grep live")
     (nmapLeader "fG" ''<Cmd>Pick grep pattern="<cword>"<CR>'' "Grep current word")
@@ -180,6 +173,12 @@ in
     # l is for 'Language' =====================================================
     (nmapLeader "la" "<Cmd>lua vim.lsp.buf.code_action()<CR>" "Actions")
     (nmapLeader "ld" "<Cmd>lua vim.diagnostic.open_float()<CR>" "Diagnostic popup")
+    # Snapshot, not live: rerun after fixing things. Walk it with [q/]q (mini.bracketed)
+    (
+      nmapLeader "le"
+        ''<Cmd>lua vim.diagnostic.setqflist({ severity = vim.diagnostic.severity.ERROR, title = "Errors" })<CR>''
+        "Errors to quickfix"
+    )
     (nmapLeader "lf" ''<Cmd>lua require("conform").format()<CR>'' "Format")
     (nmapLeader "li" "<Cmd>lua vim.lsp.buf.implementation()<CR>" "Implementation")
     (nmapLeader "lh" "<Cmd>lua vim.lsp.buf.hover()<CR>" "Hover")
