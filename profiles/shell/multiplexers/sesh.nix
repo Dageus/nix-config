@@ -7,7 +7,7 @@
 
   hm.programs.sesh = {
     enable = true;
-    enableTmuxIntegration = true; # binds (prefix + s) to a fuzzy session/project picker
+    enableTmuxIntegration = true;
     icons = true;
 
     settings = {
@@ -25,15 +25,6 @@
         {
           name = "go";
           path = "~/projects/leet/go";
-          startup_script = "nvim";
-        }
-
-        # thesis: windows are looked up by *name*, so each directory needs its
-        # own named window (three "nvim" entries would all be the same one).
-        # `path` is absolute/~, not relative to the session's path.
-        {
-          name = "drift";
-          path = "~/thesis/DRIFT";
           startup_script = "nvim";
         }
       ];
@@ -58,8 +49,8 @@
           ];
         }
         {
-          name = "issue_scout";
-          path = "~/projects/issue_scout";
+          name = "nature_cloud";
+          path = "~/projects/nature_cloud";
           startup_command = "nvim";
           windows = [
             "shell"
