@@ -1,9 +1,8 @@
 { config, ... }:
 {
-  hm.programs.nh = {
+  programs.nh = {
     enable = true;
 
-    # Automated garbage collection
     clean = {
       enable = true;
       dates = "weekly";
