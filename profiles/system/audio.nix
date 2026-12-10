@@ -3,7 +3,6 @@
   # The nixos wiki recomends using rtkit with pipewire
   security.rtkit.enable = true;
 
-  # pipewire and pulseaudio conflict
   services.pulseaudio.enable = lib.mkForce false;
 
   services.pipewire = {
@@ -11,7 +10,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
     wireplumber.extraConfig = {
       "monitor.bluez.properties" = {
         "bluez5.enable-sbc-xq" = true;
